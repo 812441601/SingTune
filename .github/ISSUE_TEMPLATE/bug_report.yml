@@ -1,0 +1,52 @@
+name: Bug Report / 缺陷反馈
+description: Report a crash, audio decoding issue, UI glitch, or unexpected behavior. / 报告崩溃、解码异常、界面错位或功能错误。
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem Description / 问题描述
+      description: Briefly explain what went wrong and what you expected to happen. / 请简述遇到的问题及预期结果。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SingTune Version / 软件版本
+      placeholder: "e.g., v0.1.0 (prebuilt EXE or built from source)"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Execution Backend / 推理后端
+      options:
+        - DirectML (GPU - default)
+        - CPU (fallback or SINGTUNE_CPU=1)
+        - Not sure / 不确定
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows & GPU Info / 系统与显卡信息
+      placeholder: "e.g., Windows 11 24H2 x64, RTX 4060 / Intel Iris Xe"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      description: Include audio format (MP3/WAV/FLAC/M4A), channels (mono/stereo), and exact error message from "Details". Do NOT upload copyrighted audio or your personal SingTune.db.
+      placeholder: |
+        1. Launch SingTune
+        2. Import a stereo FLAC file
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or Logs / 截图或错误详情
+      description: Paste any text from "Details" or attach screenshots if helpful.

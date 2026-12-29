@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="FftFlat" Version="1.0.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+    <EmbeddedResource Include="../Models/*.onnx" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Models/LICENSE*.txt" LogicalName="%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="SingTune.Checks" />
+  </ItemGroup>
+  <Target Name="EnsureModelsPresent" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('../Models/vocals.onnx') or !Exists('../Models/swift.onnx') or !Exists('../Models/yamnet.onnx') or !Exists('../Models/ec8.onnx') or !Exists('../Models/camp.onnx') or !Exists('../Models/duet.onnx')"
+           Text="ONNX model files are missing in Models/. Run '&amp; .\build\FetchModels.ps1' from the repository root first." />
+  </Target>
+</Project>

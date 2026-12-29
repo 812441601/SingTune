@@ -1,0 +1,20 @@
+SingTune
+Copyright 2026 Saber
+
+This product includes software developed by Saber (https://github.com/812441601/SingTune).
+
+License Scope Clarification:
+The Apache License, Version 2.0 in LICENSE applies exclusively to SingTune's
+original source code, scripts, and documentation authored in this repository.
+It does NOT supersede or modify the licenses of third-party neural network
+model weights, runtimes, or libraries bundled in prebuilt releases.
+
+Non-Commercial Model Restriction:
+Prebuilt SingTune releases and the companion ONNX model bundle include an
+adapted ONNX export of Sucial/Chorus_Male_Female_BS_Roformer (`Models/duet.onnx`),
+which is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0). Prebuilt binaries and model bundles containing
+`duet.onnx` are strictly for NON-COMMERCIAL USE ONLY.
+
+See THIRD_PARTY_NOTICES.md, docs/models.md, Models/LICENSE-*.txt, and
+App/Notices/*.txt for complete third-party copyright and license attributions.

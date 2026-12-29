@@ -1,0 +1,36 @@
+name: Scoring or Duet Feedback / 评分与对唱识别反馈
+description: Report pitch octave errors, missed/false duet detection, or surprising difficulty scores. / 反馈音高倍频误差、对唱漏检/误判或难度评分偏差。
+title: "[Scoring]: "
+labels: ["scoring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** attach copyrighted audio files or your full `SingTune.db`. Screenshots of the pitch contour, Parts & Review dialog, or breakdown metrics are very helpful.
+        请**不要**上传受版权保护的原曲音频或个人完整的 `SingTune.db`，可以附带音高曲线、声部与纠错或分项截图。
+  - type: input
+    id: track
+    attributes:
+      label: Song Title & Version / 曲名与版本
+      placeholder: "e.g., Artist - Song Title (Studio / Live, Stereo MP3)"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue Type / 问题类型
+      options:
+        - Pitch peak or octave error / 最高音或倍频误判
+        - Duet missed or false positive / 男女对唱漏检或误判
+        - Diction & rhythm estimate / 吐字与节奏偏差
+        - Overall score feels too high or too low / 综合分明显偏高或偏低
+        - Voice profile (Female / Custom) calibration / 女声或自定义音域标定反馈
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed vs. Expected / 实际结果与人工听感对比
+      description: Share the active profile (Male/Female/Custom), score, peak note, timestamps where issues happen, and what you hear when auditioning.
+    validations:
+      required: true

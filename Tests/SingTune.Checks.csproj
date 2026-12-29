@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Core/SingTune.Core.csproj" /></ItemGroup>
+  <ItemGroup><Compile Remove="UiSmoke.cs"/></ItemGroup>
+</Project>

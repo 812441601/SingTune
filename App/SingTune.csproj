@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <Product>SingTune</Product>
+    <Description>SingTune 翻唱难度分析</Description>
+    <ApplicationIcon Condition="Exists('SingTune.ico')">SingTune.ico</ApplicationIcon>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/SingTune.Core.csproj" />
+    <Resource Include="Assets/*.png" />
+    <Compile Include="../Tests/UiSmoke.cs" Link="UiSmoke.cs" Condition="'$(UiSmoke)'=='true'"/>
+    <EmbeddedResource Include="Notices/*.txt" LogicalName="LICENSE-%(Filename).txt"/>
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime.directml/1.24.4/LICENSE" LogicalName="LICENSE-ONNXRuntime.txt" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime.directml/1.24.4/ThirdPartyNotices.txt" LogicalName="LICENSE-ONNXNotices.txt"/>
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.ai.directml/1.15.4/LICENSE.txt" LogicalName="LICENSE-DirectML.txt" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.ai.directml/1.15.4/ThirdPartyNotices.txt" LogicalName="LICENSE-DMLNotices.txt"/>
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.netcore.app.runtime.win-x64/$(RuntimeFrameworkVersion)/LICENSE.TXT" LogicalName="LICENSE-DotNet.txt"/>
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.netcore.app.runtime.win-x64/$(RuntimeFrameworkVersion)/THIRD-PARTY-NOTICES.TXT" LogicalName="LICENSE-DotNetNotices.txt"/>
+    <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.windowsdesktop.app.runtime.win-x64/$(RuntimeFrameworkVersion)/LICENSE" LogicalName="LICENSE-WindowsDesktop.txt"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(CrtDir)'!=''">
+    <Content Include="$(CrtDir)\msvcp140.dll;$(CrtDir)\msvcp140_1.dll;$(CrtDir)\vcruntime140.dll;$(CrtDir)\vcruntime140_1.dll">
+      <Link>%(Filename)%(Extension)</Link>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <Target Name="ExcludeDeveloperArtifacts" AfterTargets="PrepareForBundle">
+    <ItemGroup>
+      <FilesToBundle Remove="@(FilesToBundle)" Condition="'%(Extension)'=='.lib' or '%(Extension)'=='.pdb' or '%(Filename)'=='DirectML.Debug'"/>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SingTune · 翻唱难度排名对比</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;color:#201e37;background:#f6f6fb;font-size:14px;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{max-width:1500px;margin:auto;padding:32px 3vw 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+small,.muted,.major{color:#65677e}small{font-size:13px}h1{font-weight:650;font-size:28px;margin:7px 0 0;letter-spacing:-.5px}a,.rank{color:#6043c6;font-weight:650}
+a{text-decoration:none}a:hover{text-decoration:underline}a+a{margin-left:18px}
+.mark{display:flex;align-items:center;gap:10px;color:#5942bb;font-weight:650}
+svg{background:#6145cb;border-radius:9px;padding:5px}
+.stats{padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats div{background:white;border-radius:14px;border:1px solid #e7e5f1;padding:14px 20px;color:#61647c}
+.stats b{display:block;font-size:28px;line-height:1.4;color:#362572}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input,select{border-radius:9px;background:white;font:inherit;color:inherit;padding:9px 12px;border:1px solid #dbd9e8;max-width:100%}
+input{width:225px}button{font:inherit;cursor:pointer;border:none;background:none;padding:0;color:inherit;text-align:left}
+#count{margin-left:auto;color:#66647d}
+.frame{border:1px solid #e4e2f0;border-radius:14px;overflow:auto;background:white;max-height:69vh}
+table{border-collapse:separate;border-spacing:0;text-align:center;white-space:nowrap;width:100%}
+th{position:sticky;top:0;font-size:13px;background:#eeecfa;color:#514678;z-index:1}
+td,th{padding:13px 10px;border-bottom:1px solid #edeef6}
+.song{text-align:left;min-width:190px;max-width:275px;white-space:normal}
+.song button{color:#34305b;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.song small{display:block;margin-top:3px;font-weight:400}
+tbody[data-duet="1"]{background:#f5f1ff}em{display:inline-block;background:#e7dfff;border-radius:5px;padding:3px 5px;color:#5438b1;font-size:11px;font-style:normal}
+tbody:hover{background:#f7f7ff}.song button:hover{text-decoration:underline}.up{color:#a44614}.down{color:#087768}
+.rank{font-size:17px}.detail{padding:16px 4%;text-align:left;white-space:normal;background:#f4f3fc;line-height:1.9}
+.parts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.parts div{background:white;border-radius:8px;padding:8px 12px;color:#67647c}.parts strong{font-size:18px;color:#42328d}
+footer{color:#66647d;line-height:1.85;padding-top:15px}p{margin:4px 0}
+@media(max-width:750px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:10px 12px}.stats b{font-size:22px}body{padding-top:18px}h1{font-size:23px}}
+@media print{.bar,nav{display:none}.frame{max-height:none;overflow:visible}body{padding:0;font-size:9px}td,th,small{font-size:9px;padding:4px}.song{min-width:85px}tr{break-inside:avoid}th{position:static}}
+</style></head>
+<body>
+<header><div><div class="mark"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M2 8v4m4-7v10M10 2v16m4-12v8m4-6v4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>SingTune　/　@@VERSION@@</div>
+<h1>男声翻唱难度排名对比</h1></div><nav><a href="@@STEM@@.csv" download>导出 CSV ↓</a><a href="@@REPORT@@">验证报告 ↗</a></nav></header>
+<div class="stats"><div>同一批录音<b>@@TOTAL@@ 首</b></div><div>@@LEFT@@ 首</b></div><div>@@RIGHT@@ 首</b></div><div>@@LASTSTAT@@<b>@@LARGE@@ 首</b></div></div>
+<div class="bar"><input type="search" id="search" aria-label="搜索" placeholder="搜索歌曲或歌手">
+<select id="filter" aria-label="筛选"><option value="all">全部歌曲</option><option value="duet">对唱男声</option>@@FILTER@@</select>
+<select id="sort" aria-label="排序"><option value="rank">按新版排名</option><option value="old">按原排名</option>@@SORT@@<option value="delta">降分最多</option><option value="up">名次上升最多</option><option value="fall">名次下降最多</option><option value="high">新版高音时间最长</option></select>
+<span id="count" role="status">@@EXPAND@@</span></div>
+<div class="frame"><table><thead><tr><th>新排名</th><th>原排名</th><th>升降</th><th class="song">歌曲 / 歌手</th><th>原分 → 新分</th><th>分差</th><th>@@COL7@@</th><th>@@COL8@@</th><th>@@COL9@@</th><th>@@COL10@@</th></tr></thead>
+@@ROWS@@
+</table></div>
+<footer><p>按难度从高到低排列，同分并列。↑ 表示排名靠前。筛选保留全库名次。分差为新版减原版，分项保留一位小数，综合分独立取整。</p>
+<p>评分基准为普通成年男性按录音原调翻唱。对唱仅计可辨认的男声，未能分清的重唱可能导致低估。其他录音分析主旋律。@@NOTE@@</p></footer>
+<script>
+const el = id => document.getElementById(id);
+const table=document.querySelector('table'), rows=Array.from(table.tBodies);
+for(const r of rows){
+ const button=r.querySelector('button');
+ button.onclick=()=>{const panel=r.rows[1];panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));};
+}
+function update(){
+ const query=el('search').value.trim().toLowerCase(), f=el('filter').value, by=el('sort').value;
+ const value=d=>by==='gain'?-d.delta:by==='spread'?-d.spread:by==='fall'?+d.up:by==='up'||by==='high'?-d[by]:+d[by];
+ let n=0;
+ for(const r of [...rows].sort((a,b)=>value(a.dataset)-value(b.dataset))){
+  const d=r.dataset;
+  r.hidden=!(r.querySelector('button').textContent.toLowerCase().includes(query) &&
+    (f==='all'||(f==='moved'?+d.up!==0:f==='spread'?+d.spread>=10:f==='large'?Math.abs(d.delta)>=10:d[f]==='1')));
+  if(!r.hidden)n++;
+  table.append(r);
+ }
+ document.querySelector('.frame').scrollTop=0;
+ el('count').textContent=n+' / '+rows.length+' 首　·　@@EXPAND@@';
+}
+for(const id of ['search','sort','filter'])el(id).addEventListener('input',update);
+update();
+</script></body></html>

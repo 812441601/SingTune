@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="App/SingTune.csproj" />
+  <Project Path="Core/SingTune.Core.csproj" />
+  <Project Path="Tests/SingTune.Checks.csproj" />
+</Solution>

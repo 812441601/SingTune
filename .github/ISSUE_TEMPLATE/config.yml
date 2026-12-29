@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Scoring Guide & Models / 评分说明与模型清单
+    url: https://github.com/812441601/SingTune/blob/main/docs/models.md
+    about: Check bundled ONNX models, SHA-256 hashes, and licensing details. / 查看内置模型清单与许可条款。

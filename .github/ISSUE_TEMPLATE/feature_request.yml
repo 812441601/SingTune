@@ -1,0 +1,24 @@
+name: Feature Request / 功能建议
+description: Propose a new feature or usability improvement. / 提出新功能想法或交互体验改进建议。
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / 使用场景
+      description: Describe what you are trying to accomplish when choosing or practicing songs.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 建议方案
+      description: Describe how you envision this feature working in SingTune.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context / 补充说明
+      description: Mockups, examples, or references.

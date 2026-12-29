@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache ONNX models
+        id: cache-models
+        uses: actions/cache@v4
+        with:
+          path: Models/*.onnx
+          key: singtune-models-v0.1.0
+
+      - name: Fetch and verify ONNX models
+        if: steps.cache-models.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: .\build\FetchModels.ps1
+
+      - name: Restore NuGet packages (locked mode)
+        shell: pwsh
+        run: dotnet restore SingTune.slnx --locked-mode
+
+      - name: Build solution (Release)
+        shell: pwsh
+        run: dotnet build SingTune.slnx -c Release --no-restore
+
+      - name: Run core self-tests
+        shell: pwsh
+        run: dotnet run --project Tests -c Release --no-build -- selftest
+
+      - name: Run empty-library UI smoke test
+        shell: pwsh
+        run: .\Tests\UiChecks.ps1
+
+  publish-release:
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Cache ONNX models
+        id: cache-models
+        uses: actions/cache@v4
+        with:
+          path: Models/*.onnx
+          key: singtune-models-v0.1.0
+
+      - name: Fetch and verify ONNX models
+        if: steps.cache-models.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: .\build\FetchModels.ps1
+
+      - name: Restore NuGet packages (locked mode)
+        shell: pwsh
+        run: dotnet restore SingTune.slnx --locked-mode
+
+      - name: Publish single-file portable executable
+        shell: pwsh
+        run: |
+          .\build\Publish.ps1 -Destination dist
+          $tag = "${{ github.ref_name }}"
+          $exe = "dist\SingTune-$tag-win-x64.exe"
+          Move-Item -LiteralPath dist\SingTune.exe -Destination $exe -Force
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash
+          "$hash  SingTune-$tag-win-x64.exe" | Out-File -Encoding utf8 dist\SHA256SUMS-exe.txt
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SingTune-${{ github.ref_name }}-win-x64
+          path: |
+            dist/SingTune-*-win-x64.exe
+            dist/SHA256SUMS-exe.txt

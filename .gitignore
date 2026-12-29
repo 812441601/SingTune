@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.work/
+release/
+backup/
+*.user
+.vs/
+*.db
+*.db-*
+__pycache__/
+Models/*.onnx
