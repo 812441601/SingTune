@@ -5,8 +5,9 @@
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-    <DebugType>embedded</DebugType>
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
     <Product>SingTune</Product>
     <Description>SingTune 翻唱难度分析</Description>
     <ApplicationIcon Condition="Exists('SingTune.ico')">SingTune.ico</ApplicationIcon>
@@ -14,7 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Core/SingTune.Core.csproj" />
-    <Resource Include="Assets/*.png" />
+    <Resource Include="Assets/*.png;Assets/*.jpg" />
     <Compile Include="../Tests/UiSmoke.cs" Link="UiSmoke.cs" Condition="'$(UiSmoke)'=='true'"/>
     <EmbeddedResource Include="Notices/*.txt" LogicalName="LICENSE-%(Filename).txt"/>
     <EmbeddedResource Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime.directml/1.24.4/LICENSE" LogicalName="LICENSE-ONNXRuntime.txt" />

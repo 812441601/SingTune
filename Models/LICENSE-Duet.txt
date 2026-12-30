@@ -4,7 +4,9 @@ Original checkpoint model_chorus_bs_roformer_ep_267_sdr_24.1275.ckpt
 Original model and adapted weights licensed under CC BY-NC-SA 4.0
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 Changes for SingTune: male and female masks, 400 spectral frames, STFT and ISTFT
-moved outside the network, ONNX export, large tensor storage in float16.
+moved outside the network, ONNX export, output mask heads above 8,269 Hz (bands 52-61)
+pruned for 16 kHz downstream analysis, large tensor storage in group-64 int8
+(DequantizeLinear + Reshape to float32).
 Experimental, supplied for noncommercial use only, no endorsement by the author.
 Attribution-NonCommercial-ShareAlike 4.0 International
 

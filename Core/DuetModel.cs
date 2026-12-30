@@ -8,10 +8,10 @@ namespace SingTune.Core;
 // voices. Both masks share one inference pass over the same overlapping phrases.
 internal sealed class DuetModel:IDisposable
 {
-    const int Frames=400,Size=2048,Hop=441,Bins=1025,Block=Hop*Frames,
+    const int Frames=400,Size=2048,Hop=441,Bins=1025,OutBins=384,Block=Hop*Frames,
         Step=320*Hop,Fade=Block-Step;
     static readonly double[] Window=Enumerable.Range(0,Size).Select(j=>.5-.5*Math.Cos(2*Math.PI*j/Size)).ToArray();
-    readonly float[] input=new float[Frames*Bins*4], male=new float[Frames*Bins*4], female=new float[Frames*Bins*4];
+    readonly float[] input=new float[Frames*Bins*4], male=new float[Frames*OutBins*4], female=new float[Frames*OutBins*4];
     readonly RunOptions options=new();
     readonly RealFourierTransform fft=new(Size);
     readonly double[] buffer=new double[Size+2],tmp=new double[Block+Size],weight=new double[Block+Size];
@@ -39,8 +39,8 @@ internal sealed class DuetModel:IDisposable
     void Infer()
     {
         using var x=OrtValue.CreateTensorValueFromMemory(input,[Frames,Bins*4]);
-        using var m=OrtValue.CreateTensorValueFromMemory(male,[Frames,Bins*4]);
-        using var f=OrtValue.CreateTensorValueFromMemory(female,[Frames,Bins*4]);
+        using var m=OrtValue.CreateTensorValueFromMemory(male,[Frames,OutBins*4]);
+        using var f=OrtValue.CreateTensorValueFromMemory(female,[Frames,OutBins*4]);
         session.Run(options,["spec"],[x],["male","female"],[m,f]);
         if(Array.Exists(male,v=>!float.IsFinite(v))||Array.Exists(female,v=>!float.IsFinite(v)))
             throw new InvalidDataException("声部分离模型输出异常");
@@ -65,11 +65,11 @@ internal sealed class DuetModel:IDisposable
         Array.Clear(tmp);Array.Clear(weight);
         for(int j=0;j<Frames;j++)
         {
-            spectrum[0]=0;
-            for(int k=1,i=(j*Bins+1)*4;k<Bins;k++,i+=4)
+            Array.Clear(spectrum);
+            for(int k=1,ix=(j*Bins+1)*4,im=(j*OutBins+1)*4;k<OutBins;k++,ix+=4,im+=4)
             {
-                var left=new Complex(input[i],input[i+1])*new Complex(output[i],output[i+1]);
-                var right=new Complex(input[i+2],input[i+3])*new Complex(output[i+2],output[i+3]);
+                var left=new Complex(input[ix],input[ix+1])*new Complex(output[im],output[im+1]);
+                var right=new Complex(input[ix+2],input[ix+3])*new Complex(output[im+2],output[im+3]);
                 spectrum[k]=(left+right)*.5;
             }
             var samples=fft.Inverse(spectrum);

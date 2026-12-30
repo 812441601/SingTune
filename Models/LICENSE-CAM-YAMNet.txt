@@ -3,6 +3,8 @@ YAMNet (Google / TensorFlow), Apache-2.0. Converted to ONNX by Audio Magic.
 https://huggingface.co/audiomagic/yamnet-onnx
 CAM++ (iic / 3D-Speaker), Apache-2.0. ONNX export distributed by sherpa-onnx.
 https://www.modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common
+Changes for SingTune: multidimensional weights >= 4 KB in both YAMNet and CAM++
+are stored in float16 and cast back to float32 on load (1D parameters remain float32).
 The ECAPA model has a separate MIT license. It was converted to ONNX by
 VannethYann and dynamically quantized for this program using ONNX Runtime.
 

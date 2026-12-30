@@ -9,14 +9,14 @@
 [![Inference](https://img.shields.io/badge/ONNX%20Runtime-DirectML%20%2F%20CPU-16A57D?style=flat-square)](https://onnxruntime.ai/)
 [![License](https://img.shields.io/badge/Code%20License-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![CI](https://github.com/812441601/SingTune/actions/workflows/ci.yml/badge.svg)](https://github.com/812441601/SingTune/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v0.1.0-orange?style=flat-square)](https://github.com/812441601/SingTune/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/Release-v0.1.1-orange?style=flat-square)](https://github.com/812441601/SingTune/releases/tag/v0.1.1)
 
-[简体中文](README.md) · **English** · [Download v0.1.0](https://github.com/812441601/SingTune/releases/tag/v0.1.0) · [Models & Licensing](docs/models.md) · [HD Demo Video (MP4)](https://github.com/812441601/SingTune/releases/download/v0.1.0/SingTune-v0.1.0-demo.mp4)
+[简体中文](README.md) · **English** · [Download v0.1.1](https://github.com/812441601/SingTune/releases/tag/v0.1.1) · [Models & Licensing](docs/models.md)
 
 </div>
 
 > [!IMPORTANT]
-> **Licensing Notice**: SingTune's original source code is open-sourced under the **[Apache License 2.0](LICENSE)** (see [NOTICE](NOTICE)). The adapted [Sucial male/female duet separation model](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) bundled inside prebuilt releases and the companion model archive is licensed under **CC BY-NC-SA 4.0** and is strictly **for non-commercial use only**. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/models.md](docs/models.md) for full details.
+> **Licensing Notice**: SingTune's original source code is open-sourced under the **[Apache License 2.0](LICENSE)** (see [NOTICE](NOTICE)). The adapted [Sucial male/female duet separation model](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) bundled inside prebuilt releases is licensed under **CC BY-NC-SA 4.0** and is strictly **for non-commercial use only**. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/models.md](docs/models.md) for full details.
 
 ---
 
@@ -31,7 +31,6 @@
 ### Interactive Walkthrough
 
 > Showcase: Drag-and-drop import → Single-song report & live 88-key piano playback cursor → Pitch distribution & 7-dimension breakdown → Instant Male / Female / Custom range switching → Multi-song comparison table & overlaid pitch chart → One-click Chinese / English UI toggle.
-> For a higher-resolution, pausable video, download [`SingTune-v0.1.0-demo.mp4`](https://github.com/812441601/SingTune/releases/download/v0.1.0/SingTune-v0.1.0-demo.mp4) from the v0.1.0 Release.
 
 ![SingTune v0.1 Demo](docs/demo.gif)
 
@@ -91,7 +90,7 @@ Select 2 or more songs and click **Compare Selected** to inspect ranked difficul
 
 ### Quick Start (Portable App)
 
-1. Download `SingTune-v0.1.0-win-x64.exe` from [GitHub Releases](https://github.com/812441601/SingTune/releases/latest) (or follow [Building from Source](#building-from-source)) and place it in any **writable folder**.
+1. Download `SingTune-v0.1.1-win-x64.exe` (~203 MiB) from [GitHub Releases](https://github.com/812441601/SingTune/releases/latest) (or follow [Building from Source](#building-from-source)) and place it in any **writable folder**.
 2. Launch `SingTune.exe`. The single-file binary includes the .NET runtime and neural models; on first launch it extracts native components to a system temporary folder with no network access required.
    - **Playback requirements**: Windows media decoders for your audio formats and an active audio output device.
 3. **Import Audio**:
@@ -205,7 +204,7 @@ The **0 – 100** score is an **experimental trial reference** for full original
 ```text
 SingTune/
 ├── SingTune.slnx            # .NET solution file (projects flattened at root)
-├── Directory.Build.props    # Shared TargetFramework (net10.0-windows / win-x64) & Version (0.1.0)
+├── Directory.Build.props    # Shared TargetFramework (net10.0-windows / win-x64) & Version (0.1.1)
 ├── App/                     # WPF desktop UI (MainWindow, 88-key piano, charts, comparison, playback, localization)
 │   ├── Assets/              # Embedded WPF image resources
 │   └── Notices/             # Third-party runtime & NuGet license texts
@@ -218,10 +217,10 @@ SingTune/
 
 ### Restore, Build, Test & Run
 
-To keep the Git repository lightweight, the 6 ONNX weights (~374 MB total) are hosted on GitHub Releases. Run from the repository root in PowerShell:
+To keep both the Git repository and Releases clean, the 6 ONNX weights (~178 MB uncompressed) are not tracked in Git. `build/FetchModels.ps1` downloads the single-file release executable and extracts & SHA-256 verifies all 6 models directly into `Models/` without executing it (you can also pass `-ExePath` to extract from an already downloaded `SingTune.exe`). Run from the repository root in PowerShell:
 
 ```powershell
-# 1. Download and SHA-256 verify all 6 offline ONNX models into Models/
+# 1. Extract and SHA-256 verify all 6 offline ONNX models into Models/ from the release EXE
 & .\build\FetchModels.ps1
 
 # 2. Restore locked NuGet packages
@@ -267,14 +266,14 @@ Verify model checksums at any time from the repository root with `Get-FileHash -
 
 | Model File | Role | Size | Upstream Source | License |
 |---|---|---:|---|---|
-| `vocals.onnx` | Lead vocal separation | 63.7 MB | [Kim_Vocal_2 (MDX-Net)](https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/Kim_Vocal_2.onnx) | Free use granted by author / UVR MIT |
+| `vocals.onnx` | Lead vocal separation | 31.9 MB | [Kim_Vocal_2 (MDX-Net)](https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/Kim_Vocal_2.onnx) | Free use granted by author / UVR MIT |
 | `swift.onnx` | Vocal pitch (F0) tracking | 132 KB | [SwiftF0 0.3.0](https://pypi.org/project/swift-f0/0.3.0/) | MIT ([check dataset commercial-use note](https://github.com/lars76/swift-f0#license-and-commercial-use)) |
-| `yamnet.onnx` | Audio event & instrument check | 15.3 MB | [YAMNet ONNX](https://huggingface.co/audiomagic/yamnet-onnx) | Apache 2.0 |
-| `camp.onnx` | Speaker / timbre embeddings | 27.0 MB | [CAM++ (3D-Speaker / sherpa-onnx)](https://www.modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common) | Apache 2.0 |
+| `yamnet.onnx` | Audio event & instrument check | 7.7 MB | [YAMNet ONNX](https://huggingface.co/audiomagic/yamnet-onnx) | Apache 2.0 |
+| `camp.onnx` | Speaker / timbre embeddings | 14.1 MB | [CAM++ (3D-Speaker / sherpa-onnx)](https://www.modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common) | Apache 2.0 |
 | `ec8.onnx` | Alternating voice-part cue | 15.1 MB | [ECAPA Voice Gender (QUInt8)](https://huggingface.co/JaesungHuh/voice-gender-classifier) | MIT |
-| `duet.onnx` | Stereo male/female duet separation | 252.7 MB | [Sucial Chorus BS-RoFormer (adapted)](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) | **CC BY-NC-SA 4.0 (Non-Commercial Only)** |
+| `duet.onnx` | Stereo male/female duet separation | 108.8 MB | [Sucial Chorus BS-RoFormer (adapted)](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) | **CC BY-NC-SA 4.0 (Non-Commercial Only)** |
 
-- The optional conversion script [build/ExportDuet.py](build/ExportDuet.py) documents how `duet.onnx` is exported from the upstream PyTorch checkpoint (dual male/female masks, 400 stereo spectral frames, FP16 parameter storage).
+- The optional scripts [build/ExportDuet.py](build/ExportDuet.py) and [build/OptimizeModels.py](build/OptimizeModels.py) document duet ONNX export, >8 kHz mask-head pruning, and compact weight storage (FP16 / group-64 INT8).
 - Runtime & library dependencies: `.NET 10 / WPF`, `Microsoft.ML.OnnxRuntime.DirectML 1.24.4`, `Microsoft.AI.DirectML 1.15.4`, `FftFlat 1.0.1`, `NAudio 2.2.1`, and `Microsoft.Data.Sqlite 10.0.16` (pinned via `packages.lock.json`).
 
 ---

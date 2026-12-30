@@ -3,7 +3,8 @@ Kim_Vocal_2.onnx (MDX-Net Vocal Separation Model)
 Model Author: Kimberley Jensen (KimberleyJSN)
 Upstream Distribution: Ultimate Vocal Remover (TRvlvr/model_repo, all_public_uvr_models)
 URL: https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/Kim_Vocal_2.onnx
-SHA-256: CE74EF3B6A6024CE44211A07BE9CF8BC6D87728CC852A68AB34EB8E58CDE9C8B
+Upstream SHA-256: CE74EF3B6A6024CE44211A07BE9CF8BC6D87728CC852A68AB34EB8E58CDE9C8B
+SingTune adaptation: multidimensional weights >= 4 KB stored in float16 and cast back to float32 on load (SHA-256: B6FBA45A8F856722DB0FF481538A12F3C244B03861876DE44964AAD4B06D9D26).
 UVR MD5 (last 10 MB): 970B3F9492014D18FEFEEDFE4773CB42
 
 Model Weight Terms:

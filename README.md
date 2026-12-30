@@ -9,14 +9,14 @@
 [![Inference](https://img.shields.io/badge/ONNX%20Runtime-DirectML%20%2F%20CPU-16A57D?style=flat-square)](https://onnxruntime.ai/)
 [![License](https://img.shields.io/badge/Code%20License-Apache--2.0-blue?style=flat-square)](LICENSE)
 [![CI](https://github.com/812441601/SingTune/actions/workflows/ci.yml/badge.svg)](https://github.com/812441601/SingTune/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v0.1.0-orange?style=flat-square)](https://github.com/812441601/SingTune/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/Release-v0.1.1-orange?style=flat-square)](https://github.com/812441601/SingTune/releases/tag/v0.1.1)
 
-**简体中文** · [English](README.en.md) · [下载 v0.1.0](https://github.com/812441601/SingTune/releases/tag/v0.1.0) · [模型与许可说明](docs/models.md) · [高清演示视频 (MP4)](https://github.com/812441601/SingTune/releases/download/v0.1.0/SingTune-v0.1.0-demo.mp4)
+**简体中文** · [English](README.en.md) · [下载 v0.1.1](https://github.com/812441601/SingTune/releases/tag/v0.1.1) · [模型与许可说明](docs/models.md)
 
 </div>
 
 > [!IMPORTANT]
-> **许可与使用提示**：SingTune 原创源代码采用 **[Apache License 2.0](LICENSE)** 开源（见 [NOTICE](NOTICE)）。预编译单文件版本及配套模型包中内嵌的 [Sucial 男女重唱分离模型](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) 改编权重沿用 **CC BY-NC-SA 4.0** 协议，**仅限非商业用途**。全部第三方组件及权重条款详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [docs/models.md](docs/models.md)。
+> **许可与使用提示**：SingTune 原创源代码采用 **[Apache License 2.0](LICENSE)** 开源（见 [NOTICE](NOTICE)）。预编译单文件版本内嵌的 [Sucial 男女重唱分离模型](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) 改编权重沿用 **CC BY-NC-SA 4.0** 协议，**仅限非商业用途**。全部第三方组件及权重条款详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [docs/models.md](docs/models.md)。
 
 ---
 
@@ -31,7 +31,6 @@
 ### 功能演示（动态预览）
 
 > 演示内容：拖拽导入 → 单曲报告与 88 键钢琴联动回听 → 音高分布与 7 维难度拆解 → 男声 / 女声 / 自定义音域即时切换 → 多曲横向对比与分布叠图 → 中英双语一键切换。
-> 如需清晰度更高的可暂停版本，可在 [v0.1.0 Release 页面下载高清视频 (`SingTune-v0.1.0-demo.mp4`)](https://github.com/812441601/SingTune/releases/download/v0.1.0/SingTune-v0.1.0-demo.mp4)。
 
 ![SingTune v0.1 功能演示](docs/demo.gif)
 
@@ -93,7 +92,7 @@
 
 ### 快速开始（绿色便携版）
 
-1. 从 [GitHub Releases](https://github.com/812441601/SingTune/releases/latest) 下载 `SingTune-v0.1.0-win-x64.exe`（或按 [从源码构建](#从源码构建) 自行打包），将其放入任意**可写文件夹**。
+1. 从 [GitHub Releases](https://github.com/812441601/SingTune/releases/latest) 下载 `SingTune-v0.1.1-win-x64.exe`（约 203 MiB，或按 [从源码构建](#从源码构建) 自行打包），将其放入任意**可写文件夹**。
 2. 双击运行 `SingTune.exe`。单文件程序内嵌 .NET 运行时与推理模型，首次启动会自动将原生组件解压至系统临时目录，全程无需联网。
    - **回听要求**：需要系统具备对应格式的 Windows 媒体解码器及可用的音频输出设备。
 3. **导入音乐**：
@@ -221,7 +220,7 @@ SingTune 的综合分（**0 – 100**）是**试验性原调选歌参考**，分
 ```text
 SingTune/
 ├── SingTune.slnx            # .NET 解决方案文件（平铺根节点）
-├── Directory.Build.props    # 统一目标框架 (net10.0-windows / win-x64) 与版本号 (0.1.0)
+├── Directory.Build.props    # 统一目标框架 (net10.0-windows / win-x64) 与版本号 (0.1.1)
 ├── App/                     # WPF 桌面端（主窗口、88 键钢琴、图表、对比页、回听、中英本地化）
 │   ├── Assets/              # 应用配图资源（作为 WPF Resource 随单文件编译）
 │   └── Notices/             # 运行时与 NuGet 第三方许可文本
@@ -234,10 +233,10 @@ SingTune/
 
 ### 编译、自测与运行
 
-为保持 Git 仓库轻量，约 374 MB 的 ONNX 权重文件托管在 GitHub Releases。首次克隆仓库后，在项目根目录打开 PowerShell 依次执行：
+为保持 Git 仓库与 Release 页面简洁，约 178 MB（未压缩）的 6 个 ONNX 模型不随源码提交，由 `build/FetchModels.ps1` 直接从最新单文件发布版中无执行提取并校验 SHA-256（也可通过 `-ExePath` 从本地已下载的 `SingTune.exe` 提取）。首次克隆仓库后，在项目根目录打开 PowerShell 依次执行：
 
 ```powershell
-# 1. 下载并 SHA-256 校验 6 个离线 ONNX 模型到 Models/
+# 1. 从 Release 便携版自动提取并 SHA-256 校验 6 个离线 ONNX 模型到 Models/
 & .\build\FetchModels.ps1
 
 # 2. 使用锁文件还原 NuGet 依赖
@@ -283,14 +282,14 @@ dotnet run --project App -c Release --no-build
 
 | 模型文件 | 用途 | 体积 | 上游来源 | 许可协议 |
 |---|---|---:|---|---|
-| `vocals.onnx` | 主唱人声分离 | 63.7 MB | [Kim_Vocal_2 (MDX-Net)](https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/Kim_Vocal_2.onnx) | 作者授权自由使用 / UVR MIT |
+| `vocals.onnx` | 主唱人声分离 | 31.9 MB | [Kim_Vocal_2 (MDX-Net)](https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/Kim_Vocal_2.onnx) | 作者授权自由使用 / UVR MIT |
 | `swift.onnx` | 人声基频 (F0) 估计 | 132 KB | [SwiftF0 0.3.0](https://pypi.org/project/swift-f0/0.3.0/) | MIT（[商用前请核对训练数据说明](https://github.com/lars76/swift-f0#license-and-commercial-use)） |
-| `yamnet.onnx` | 音频事件与乐器复核 | 15.3 MB | [YAMNet ONNX](https://huggingface.co/audiomagic/yamnet-onnx) | Apache 2.0 |
-| `camp.onnx` | 说话人 / 音色嵌入 | 27.0 MB | [CAM++ (3D-Speaker / sherpa-onnx)](https://www.modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common) | Apache 2.0 |
+| `yamnet.onnx` | 音频事件与乐器复核 | 7.7 MB | [YAMNet ONNX](https://huggingface.co/audiomagic/yamnet-onnx) | Apache 2.0 |
+| `camp.onnx` | 说话人 / 音色嵌入 | 14.1 MB | [CAM++ (3D-Speaker / sherpa-onnx)](https://www.modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common) | Apache 2.0 |
 | `ec8.onnx` | 轮唱声部辅助分类 | 15.1 MB | [ECAPA Voice Gender (QUInt8)](https://huggingface.co/JaesungHuh/voice-gender-classifier) | MIT |
-| `duet.onnx` | 男女立体声重唱分离 | 252.7 MB | [Sucial Chorus BS-RoFormer 改编版](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) | **CC BY-NC-SA 4.0（仅限非商业使用）** |
+| `duet.onnx` | 男女立体声重唱分离 | 108.8 MB | [Sucial Chorus BS-RoFormer 改编版](https://huggingface.co/Sucial/Chorus_Male_Female_BS_Roformer) | **CC BY-NC-SA 4.0（仅限非商业使用）** |
 
-- 可选转换脚本 [build/ExportDuet.py](build/ExportDuet.py) 记录了从原始 PyTorch 权重导出 `duet.onnx`（双掩码头、400 帧立体声频谱、FP16 权重存储）的完整流程。
+- 可选转换脚本 [build/ExportDuet.py](build/ExportDuet.py) 与 [build/OptimizeModels.py](build/OptimizeModels.py) 记录了重唱模型导出、>8 kHz 高频掩码头裁剪与权重压缩存储（FP16 / 分组 INT8）的完整流程。
 - 主要 .NET 运行时依赖：`.NET 10 / WPF`、`Microsoft.ML.OnnxRuntime.DirectML 1.24.4`、`Microsoft.AI.DirectML 1.15.4`、`FftFlat 1.0.1`、`NAudio 2.2.1`、`Microsoft.Data.Sqlite 10.0.16`（版本均锁定在各项目的 `packages.lock.json`）。
 
 ---

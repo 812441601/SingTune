@@ -27,7 +27,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Models/*.onnx
-          key: singtune-models-v0.1.0
+          key: singtune-models-v0.1.1
 
       - name: Fetch and verify ONNX models
         if: steps.cache-models.outputs.cache-hit != 'true'
@@ -70,7 +70,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: Models/*.onnx
-          key: singtune-models-v0.1.0
+          key: singtune-models-v0.1.1
 
       - name: Fetch and verify ONNX models
         if: steps.cache-models.outputs.cache-hit != 'true'

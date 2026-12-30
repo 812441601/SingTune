@@ -4,6 +4,16 @@ All notable changes to SingTune will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-30
+
+### Changed
+- **42.4% smaller portable single-file executable**: reduced `SingTune-v0.1.1-win-x64.exe` from **353.2 MiB (370.4 MB)** down to **203.5 MiB (213.4 MB)** while preserving 100% offline execution, DirectML GPU acceleration, and full scoring parity across 76 benchmark tracks (0 duet detection diffs, 0 peak note diffs across 87 male/female parts, max score delta ≤ ±1, ~55 s faster overall).
+- **Compact ONNX weight storage (`build/OptimizeModels.py`)**:
+  - `duet.onnx` (252.7 → 108.8 MB): pruned output mask heads ≥ 8,269 Hz (bands 52–61, discarded by downstream 16 kHz resampling) while keeping all 62 input bands and transformer backbone intact, plus group-64 symmetric INT8 weight storage (`DequantizeLinear` + `Reshape`, FP32 scales). Updated `Core/DuetModel.cs` for 384-bin mask output.
+  - `vocals.onnx` (63.7 → 31.9 MB), `camp.onnx` (27.0 → 14.1 MB), and `yamnet.onnx` (15.3 → 7.7 MB): multidimensional weights ≥ 4 KB stored in FP16 with entry `Cast` to FP32 (1D parameters/BatchNorm stats kept FP32).
+- **Asset & bundle cleanup**: resized `App/Assets/Record.png` (2.03 MB → 196 KB lossless 2× PNG) and replaced `Twilight.png` (1.81 MB) with `Twilight.jpg` (81 KB 4:4:4 JPEG); trimmed unused WPF/BCL satellite cultures via `<SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>` and disabled embedded Release PDBs.
+- **Streamlined Releases & model fetcher**: GitHub Releases now ship only the single portable EXE (plus GitHub's auto-generated source archives). `build/FetchModels.ps1` extracts and SHA-256 verifies all 6 ONNX models directly from the release EXE (or a local `-ExePath`) without executing it.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

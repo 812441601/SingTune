@@ -12,7 +12,7 @@
    <GradientStop Color="#795DF2" Offset="0"/>
    <GradientStop Color="#5639CD" Offset="1"/>
   </LinearGradientBrush>
-  <ImageBrush x:Key="Cover" ImageSource="Assets/Twilight.png" Stretch="UniformToFill"/>
+  <ImageBrush x:Key="Cover" ImageSource="Assets/Twilight.jpg" Stretch="UniformToFill"/>
   <FontFamily x:Key="NormalFont">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
   <Style TargetType="TextBlock">
    <Setter Property="VerticalAlignment" Value="Center"/>
